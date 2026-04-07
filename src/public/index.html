@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ TaskFlow</h1>
+      <p class="subtitle">DevOps End-to-End Demo App</p>
+      <div class="health-badge" id="healthBadge">● Checking...</div>
+    </header>
+
+    <section class="form-section">
+      <h2>Add New Task</h2>
+      <div class="form-group">
+        <input type="text" id="taskTitle" placeholder="Task title *" />
+        <input type="text" id="taskDesc" placeholder="Description (optional)" />
+        <select id="taskPriority">
+          <option value="low">🟢 Low Priority</option>
+          <option value="medium" selected>🟡 Medium Priority</option>
+          <option value="high">🔴 High Priority</option>
+        </select>
+        <button id="addBtn" onclick="addTask()">+ Add Task</button>
+      </div>
+    </section>
+
+    <section class="filter-section">
+      <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+      <button class="filter-btn" onclick="filterTasks('pending', this)">Pending</button>
+      <button class="filter-btn" onclick="filterTasks('in-progress', this)">In Progress</button>
+      <button class="filter-btn" onclick="filterTasks('completed', this)">Completed</button>
+    </section>
+
+    <section class="tasks-section">
+      <div id="taskList"></div>
+      <p id="emptyMsg" class="empty-msg">No tasks found. Add one above!</p>
+    </section>
+
+    <footer>
+      <p>TaskFlow v1.0 — Node.js + Express | <a href="/health" target="_blank">/health</a> | <a href="/metrics" target="_blank">/metrics</a></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
